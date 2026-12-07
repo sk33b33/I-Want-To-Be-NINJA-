@@ -125,6 +125,8 @@ func _steps(kind: int, t: Dictionary, x: float, z_start: float, z_end: float, sp
 
 
 func _section_one(t: Dictionary) -> void:
+	# A shrine at the fork entrance: a fall into the first chasm comes back here, not to the spawn.
+	_add(K.CHECKPOINT, _v(0, 0.0, 222))
 	# The fork: lanterns mark the safe way.
 	for p in [Vector3(-4, 0, 226), Vector3(-14, 0, 214), Vector3(SAFE_X + 3, 0, 200)]:
 		_add(K.LANTERN, _v(p.x, p.y, p.z))

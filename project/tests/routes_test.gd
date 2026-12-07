@@ -234,3 +234,24 @@ func test_no_solid_scenery_stands_on_the_walking_paths() -> void:
 		main.free()
 		_nodes.erase(main)
 	_done()
+
+
+## Owner follow-up: a fall into the first chasm used to send you all the way back to the spawn
+## (z 250). A shrine at the fork entrance catches it.
+func test_a_fall_into_the_first_chasm_returns_to_the_fork_shrine() -> void:
+	for biome: StringName in SCENES:
+		var layout := load("res://data/routes/%s.tres" % biome) as RouteLayout
+		var near_fork := layout.pieces.filter(func(p: RoutePiece) -> bool:
+			return p.kind == RoutePiece.Kind.CHECKPOINT and p.position.z > 215.0 and p.position.z < 232.0 and absf(p.position.x) < 3.0)
+		check(near_fork.size() == 1, "%s: a shrine at the fork entrance" % biome)
+	var main := _start(&"verdant_canopy")
+	await physics_frames(5)
+	var player := main.get_node("Player") as PlayerController
+	player.respawn(Vector3(0, 0.3, 222))  # Walk into the fork shrine.
+	await physics_frames(20)
+	check(player.get_checkpoint().origin.z > 215.0, "the fork shrine is lit (z %.0f)" % player.get_checkpoint().origin.z)
+	player.global_position = Vector3(20, 1.0, 190)  # Over the first chasm.
+	await physics_frames(150)
+	check(player.global_position.z > 212.0 and player.global_position.y > -1.0, "fell and came back to the fork shrine (%s)" % player.global_position.round())
+	_done()
+

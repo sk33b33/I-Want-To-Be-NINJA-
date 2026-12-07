@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="RouteLayout" load_steps=43 format=3]
+[gd_resource type="Resource" script_class="RouteLayout" load_steps=44 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/route/route_piece.gd" id="1_8bfpf"]
 [ext_resource type="Script" path="res://scripts/world/route/route_layout.gd" id="2_g26wx"]
@@ -225,10 +225,15 @@ script = ExtResource("1_8bfpf")
 kind = 13
 position = Vector3(0, 0, 22)
 
+[sub_resource type="Resource" id="Resource_8bfpf"]
+script = ExtResource("1_8bfpf")
+kind = 13
+position = Vector3(0, 0, 222)
+
 [resource]
 script = ExtResource("2_g26wx")
 biome_id = &"stormcrag"
-pieces = Array[ExtResource("1_8bfpf")]([SubResource("Resource_qigct"), SubResource("Resource_bgw5j"), SubResource("Resource_u1w4k"), SubResource("Resource_7s25t"), SubResource("Resource_10ud3"), SubResource("Resource_om4x1"), SubResource("Resource_08hcv"), SubResource("Resource_0de60"), SubResource("Resource_q1wu2"), SubResource("Resource_mgxjj"), SubResource("Resource_kg5s6"), SubResource("Resource_tmnab"), SubResource("Resource_yjxwj"), SubResource("Resource_7lck5"), SubResource("Resource_obcuu"), SubResource("Resource_fkoe2"), SubResource("Resource_jarvg"), SubResource("Resource_36hp3"), SubResource("Resource_fudns"), SubResource("Resource_lr58v"), SubResource("Resource_mqe6m"), SubResource("Resource_2jsud"), SubResource("Resource_65et0"), SubResource("Resource_8bpfe"), SubResource("Resource_btgq1"), SubResource("Resource_8exmd"), SubResource("Resource_kmpdg"), SubResource("Resource_5txn4"), SubResource("Resource_ygrag"), SubResource("Resource_4q8vf"), SubResource("Resource_qv6uu"), SubResource("Resource_ih4jx"), SubResource("Resource_1yq44"), SubResource("Resource_u7x2t"), SubResource("Resource_7q7vj"), SubResource("Resource_d71hu"), SubResource("Resource_x7ycc"), SubResource("Resource_wfocm"), SubResource("Resource_rtfhw"), SubResource("Resource_0fn48")])
+pieces = Array[ExtResource("1_8bfpf")]([SubResource("Resource_qigct"), SubResource("Resource_bgw5j"), SubResource("Resource_u1w4k"), SubResource("Resource_7s25t"), SubResource("Resource_10ud3"), SubResource("Resource_om4x1"), SubResource("Resource_08hcv"), SubResource("Resource_0de60"), SubResource("Resource_q1wu2"), SubResource("Resource_mgxjj"), SubResource("Resource_kg5s6"), SubResource("Resource_tmnab"), SubResource("Resource_yjxwj"), SubResource("Resource_7lck5"), SubResource("Resource_obcuu"), SubResource("Resource_fkoe2"), SubResource("Resource_jarvg"), SubResource("Resource_36hp3"), SubResource("Resource_fudns"), SubResource("Resource_lr58v"), SubResource("Resource_mqe6m"), SubResource("Resource_2jsud"), SubResource("Resource_65et0"), SubResource("Resource_8bpfe"), SubResource("Resource_btgq1"), SubResource("Resource_8exmd"), SubResource("Resource_kmpdg"), SubResource("Resource_5txn4"), SubResource("Resource_ygrag"), SubResource("Resource_4q8vf"), SubResource("Resource_qv6uu"), SubResource("Resource_ih4jx"), SubResource("Resource_1yq44"), SubResource("Resource_u7x2t"), SubResource("Resource_7q7vj"), SubResource("Resource_d71hu"), SubResource("Resource_x7ycc"), SubResource("Resource_wfocm"), SubResource("Resource_rtfhw"), SubResource("Resource_0fn48"), SubResource("Resource_8bfpf")])
 bot_paths = {
 "risky": [Vector4(0, 0, 232, 0), Vector4(-16, 0, 208, 0), Vector4(-16, 0, 203.9, 1), Vector4(-16, 0, 198.6, 1), Vector4(-16, 0, 193.1, 1), Vector4(-16, 0, 187.6, 1), Vector4(-16, 0, 182.1, 1), Vector4(-16, 0, 176.6, 1), Vector4(-16, 0, 171.1, 1), Vector4(-16, 0, 165.6, 1), Vector4(-16, 0, 162, 0), Vector4(0, 0, 142, 0), Vector4(-6, 0, 126, 0), Vector4(-6, 0, 125.2, 1), Vector4(-6, 0, 120.6, 1), Vector4(-6, 0, 115.6, 1), Vector4(-6, 0, 110.6, 1), Vector4(-6, 0, 105.6, 1), Vector4(-6, 0, 100.6, 1), Vector4(-6, 0, 97, 0), Vector4(3, 0, 93, 0), Vector4(3, 5, 87, 0), Vector4(10, 5, 82, 0), Vector4(10, 5, 60, 0), Vector4(2, 0, 52, 0), Vector4(0, 0, 8, 0)],
 "safe": [Vector4(0, 0, 232, 0), Vector4(12, 0, 216, 0), Vector4(24, 0, 204, 0), Vector4(24, 0, 158, 0), Vector4(0, 0, 142, 0), Vector4(6, 0, 126, 0), Vector4(6, 0, 123.5, 0), Vector4(6, 0, 120.3, 1), Vector4(6, 0, 117.5, 0), Vector4(6, 0, 114.3, 1), Vector4(6, 0, 111.5, 0), Vector4(6, 0, 108.3, 1), Vector4(6, 0, 105.5, 0), Vector4(6, 0, 102.3, 1), Vector4(6, 0, 97, 0), Vector4(3, 0, 93, 0), Vector4(3, 5, 87, 0), Vector4(10, 5, 82, 0), Vector4(10, 5, 60, 0), Vector4(2, 0, 52, 0), Vector4(0, 0, 8, 0)]

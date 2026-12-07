@@ -182,6 +182,8 @@ func test_second_press_in_the_air_is_a_front_flip_air_jump_once_per_jump() -> vo
 
 func test_falling_off_a_ledge_still_allows_the_air_jump() -> void:
 	make_floor()
+	release("jump")  # A press left over from an earlier test must not swallow this one.
+	await physics_frames(3)
 	var player := make_player(Vector3(0, 6.0, 0))  # Dropped in the air: never jumped.
 	var air_jumps := [0]
 	player.double_jumped.connect(func() -> void: air_jumps[0] += 1)

@@ -376,7 +376,7 @@ func _scatter(kind: String, count: int, min_route: float, min_scale: float, max_
 			continue
 		var scale := _rng.randf_range(min_scale, max_scale)
 		# Boulders are solid: keep them off the walking paths and off the hidden shrines.
-		if kind == "Rock" and scale >= ROCK_SOLID_SCALE and (_near_path(p.x, p.y, 1.0 + 1.1 * scale + 1.0) or _near_secret(p.x, p.y)):
+		if kind == "Rock" and scale >= ROCK_SOLID_SCALE and (d < 1.1 * scale + 4.5 or _near_path(p.x, p.y, 1.0 + 1.1 * scale + 1.0) or _near_secret(p.x, p.y)):
 			continue
 		var bucket := kind
 		if kind == "Rock" and not _rock_models.is_empty():
@@ -391,7 +391,7 @@ func _place_logs() -> void:
 	for i in config.log_count:
 		var p := _random_point()
 		var d := _terrain.route_distance(p.x, p.y)
-		if d < 7.0 or d > 35.0 or _terrain.is_in_gorge(p.y, 4.0) or _near_secret(p.x, p.y) or _terrain.is_in_pit(p.x, p.y, 4.0) or _near_path(p.x, p.y, 6.5):
+		if d < 10.5 or d > 35.0 or _terrain.is_in_gorge(p.y, 4.0) or _near_secret(p.x, p.y) or _terrain.is_in_pit(p.x, p.y, 4.0) or _near_path(p.x, p.y, 6.5):
 			continue
 		var mi := MeshInstance3D.new()
 		mi.mesh = ProceduralMeshes.log_mesh(_variant_rng(100 + i), bark_material)

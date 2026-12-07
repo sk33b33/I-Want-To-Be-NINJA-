@@ -255,3 +255,29 @@ func test_a_fall_into_the_first_chasm_returns_to_the_fork_shrine() -> void:
 	check(player.global_position.z > 212.0 and player.global_position.y > -1.0, "fell and came back to the fork shrine (%s)" % player.global_position.round())
 	_done()
 
+
+## Regression (found by the full run: the Emberwild bot stuck at z -36): boulders became solid and
+## some stood at the edge of the ORIGINAL route (x within 3 m of the centre line, z 10 .. -110).
+func test_no_solid_scenery_stands_on_the_original_route() -> void:
+	for biome: StringName in SCENES:
+		var main := _start(biome)
+		await physics_frames(4)
+		var space := (main as Node3D).get_world_3d().direct_space_state
+		var blockers := {}
+		for z in range(10, -110, -2):
+			for x in range(-3, 4):
+				var q := PhysicsShapeQueryParameters3D.new()
+				var shape := SphereShape3D.new()
+				shape.radius = 0.4
+				q.shape = shape
+				q.transform = Transform3D(Basis.IDENTITY, Vector3(x, 1.4, z))
+				q.collision_mask = 1
+				for r in space.intersect_shape(q, 4):
+					var o := r["collider"] as Node
+					if o is StaticBody3D and o.get_parent() is Node and (o.get_parent().name in [&"Flora", &"RuinDressing"]):
+						blockers["%s @(%d, %d)" % [o.get_parent().name, x, z]] = true
+		check(blockers.is_empty(), "%s: solid scenery on the original route: %s" % [biome, blockers.keys().slice(0, 5)])
+		main.free()
+		_nodes.erase(main)
+	_done()
+

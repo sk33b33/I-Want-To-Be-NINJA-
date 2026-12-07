@@ -8,6 +8,7 @@ extends Control
 
 var _manager: ExpeditionManager
 var _resume: Button
+var _scroll: ScrollContainer
 var settings: SettingsPanel
 ## Shortcuts to the comfort toggles (tests and gamepad focus).
 var shake_button: Button:
@@ -54,7 +55,17 @@ func open() -> void:
 	_manager.set_paused(true)
 	_refresh_secrets()
 	visible = true
+	_fit_scroll()
 	_resume.grab_focus()  # Gamepad navigation.
+
+
+## Cap the panel at the screen height (minus the panel margins) so the content scrolls.
+func _fit_scroll() -> void:
+	if _scroll == null:
+		return
+	var avail := get_viewport_rect().size.y - 80.0
+	var content := (_scroll.get_child(0) as Control).get_combined_minimum_size().y
+	_scroll.custom_minimum_size = Vector2(maxf(560.0, _scroll.get_combined_minimum_size().x), minf(content, avail))
 
 
 func close() -> void:
@@ -85,14 +96,21 @@ func _refresh_secrets() -> void:
 
 
 func _build() -> void:
-	add_child(UiStyle.dim_backdrop(0.55))
+	add_child(UiStyle.vignette_backdrop(0.55))
 	var panel := UiStyle.panel()
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 14)
-	panel.add_child(col)
+	# Scrolls when the content is taller than the screen (phones in landscape): Restart / Back
+	# used to fall off the bottom.
+	_scroll = ScrollContainer.new()
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.add_child(col)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel.add_child(_scroll)
 	var title := UiStyle.label("Paused", 40)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(title)
+	col.add_child(UiStyle.divider())
 	var note := UiStyle.label("The trail waits for you. The timer is frozen.", 20, UiStyle.MUTED)
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(note)

@@ -16,6 +16,7 @@ func _initialize() -> void:
 		d.scatter_models = models
 		d.shrine_pillar = load(DIR + "ruinpillar_01.glb") as PackedScene
 		d.gate_arch = load(DIR + "ruinarch_01.glb") as PackedScene
+		d.gate_column = load(DIR + "romantypecol_01.glb") as PackedScene
 		d.seed_value = SEEDS[biome]
 		ResourceSaver.save(d, "res://data/routes/ruins_%s.tres" % biome)
 		print("ruin dressing ", biome)

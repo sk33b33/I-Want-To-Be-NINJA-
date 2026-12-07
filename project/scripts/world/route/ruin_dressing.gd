@@ -10,6 +10,10 @@ extends Resource
 @export var shrine_pillar: PackedScene
 ## Stands over the start of the route.
 @export var gate_arch: PackedScene
+## The boss-arena gate (pillars + lintel at z -94 in every jungle) gets a column on each side
+## of the existing wall, so it reads as a ruined gatehouse and not a lone doorway.
+@export var gate_column: PackedScene
+@export var gate_z: float = -94.0
 ## Metres between scatter spots along the waypoint lines, and the side distance range.
 @export var spacing: float = 8.0
 @export var side_min: float = 8.0

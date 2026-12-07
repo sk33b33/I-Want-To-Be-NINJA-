@@ -79,9 +79,7 @@ func _build_pillar(height: float, material: Material) -> void:
 	shape.position.y = (height - sink) * 0.5
 	body.add_child(shape)
 	var mi := MeshInstance3D.new()
-	var mesh := BoxMesh.new()
-	mesh.size = size
-	mi.mesh = mesh
+	mi.mesh = WeatheredBlock.build(size, hash(secret.id), QualityProfile.current().block_detail)
 	mi.material_override = material
 	mi.position.y = (height - sink) * 0.5
 	body.add_child(mi)

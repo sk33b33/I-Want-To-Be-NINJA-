@@ -430,6 +430,7 @@ func _dress() -> void:
 						pxf.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU), p.position + Vector3(4.5 * sgn, -0.5, 0.0)))
 			_add_ruin_multimesh(root, "ShrinePillars", b["mesh"], pxf)
 			_add_ruin_collision(root, "ShrinePillarsSolid", b["size"], pxf)
+	_dress_gate(root, terrain, max_tris)
 	if dressing.gate_arch:
 		var b := _bake_ruin(dressing.gate_arch, maxi(max_tris, 3000))  # One instance: cheap even on Low.
 		if not b.is_empty():
@@ -437,6 +438,21 @@ func _dress() -> void:
 			var s := 9.0 / maxf(width, 1.0)
 			var at := layout.spawn + Vector3(0, -0.1, -9.0)
 			_add_ruin_multimesh(root, "StartArch", b["mesh"], [Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * s), at)])
+
+
+## Column pair outside the arena gate (doorway |x| < 5 stays clear).
+func _dress_gate(root: Node3D, terrain: BiomeTerrain, max_tris: int) -> void:
+	if dressing.gate_column == null:
+		return
+	var b := _bake_ruin(dressing.gate_column, max_tris)
+	if b.is_empty():
+		return
+	var xf: Array = []
+	for sgn in [-1.0, 1.0]:
+		var y := terrain.get_height(7.6 * sgn, dressing.gate_z) if terrain else 0.0
+		xf.append(Transform3D(Basis.IDENTITY, Vector3(7.6 * sgn, y - 0.1, dressing.gate_z + 1.2)))
+	_add_ruin_multimesh(root, "GateColumns", b["mesh"], xf)
+	_add_ruin_collision(root, "GateColumnsSolid", b["size"], xf)
 
 
 ## Ruins are solid (the owner walked through walls): one box per prop, its footprint and height.

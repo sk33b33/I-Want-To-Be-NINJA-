@@ -11,6 +11,7 @@ uniform vec3 moon_dir = vec3(0.4, 0.35, -0.85);
 uniform vec3 flash_color : source_color = vec3(0.55, 0.6, 0.85);
 uniform float flash = 0.0;
 uniform float cloud_speed = 0.006;
+uniform float stars = 0.7;  // 0 = none
 
 void sky() {
 	vec3 d = EYEDIR;
@@ -24,10 +25,23 @@ void sky() {
 	float c2 = texture(cloud_noise, cuv * 2.1 - vec2(0.0, TIME * cloud_speed * 1.4)).r;
 	float clouds = smoothstep(0.35, 0.8, c1 * 0.7 + c2 * 0.4) * smoothstep(-0.05, 0.25, d.y);
 	vec3 m = normalize(moon_dir);
+	// Stars: sparse hashed cells on the upper dome, hidden behind cloud and the moon's glare.
+	if (stars > 0.0 && d.y > 0.02) {
+		vec2 sp = d.xz / (d.y + 0.6) * 60.0;
+		vec2 cell = floor(sp);
+		float h = fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453);
+		vec2 off = vec2(fract(h * 7.31), fract(h * 3.77)) - 0.5;
+		float star = smoothstep(0.16, 0.0, length(fract(sp) - 0.5 - off * 0.6)) * step(0.93, h);
+		star *= 0.6 + 0.4 * sin(TIME * (1.0 + h * 3.0) + h * 40.0);
+		col += vec3(0.8, 0.88, 1.0) * star * stars * (1.0 - clouds) * smoothstep(0.02, 0.3, d.y);
+	}
 	float moon = pow(max(dot(d, m), 0.0), 900.0) * 3.0;
 	float halo = pow(max(dot(d, m), 0.0), 18.0) * 0.25;
 	col += vec3(0.65, 0.7, 0.8) * (moon * (1.0 - clouds) + halo);
 	col = mix(col, horizon * 0.55 + glow_tint * 0.08, clouds * 0.85);
+	// Moon-lit cloud edges: brightest where the cloud is thin and faces the moon.
+	float edge = clouds * (1.0 - smoothstep(0.0, 0.6, clouds)) ;
+	col += vec3(0.5, 0.58, 0.7) * edge * (0.25 + pow(max(dot(d, m), 0.0), 3.0) * 1.2);
 	col += flash_color * flash * (0.4 + clouds * 1.6) * smoothstep(-0.1, 0.3, d.y);
 	if (d.y < 0.0) {
 		col = mix(col, ground, smoothstep(0.0, -0.15, d.y));

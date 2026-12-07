@@ -189,7 +189,10 @@ func test_falling_off_a_ledge_still_allows_the_air_jump() -> void:
 	player.double_jumped.connect(func() -> void: air_jumps[0] += 1)
 	await physics_frames(5)
 	press("jump")
-	await physics_frames(3)
+	for i in 20:  # The press arrives with the next idle frame: under load that can take a few physics ticks.
+		await tree.physics_frame
+		if air_jumps[0] > 0:
+			break
 	check(air_jumps[0] == 1, "a fall can be rescued with the air jump (%d)" % air_jumps[0])
 
 

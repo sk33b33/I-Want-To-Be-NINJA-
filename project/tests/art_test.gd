@@ -89,6 +89,10 @@ func test_leaf_cards_only_add_a_surface_and_never_change_the_tree() -> void:
 func test_low_has_no_leaf_cards_high_does() -> void:
 	check(not (load("res://data/quality/low.tres") as QualityPreset).leaf_cards, "Low: no leaf cards")
 	check((load("res://data/quality/high.tres") as QualityPreset).leaf_cards, "High: leaf cards")
+	# The imported tree models (stage 5A) have no leaf cards, so look at the code-built trees.
+	var flora_cfg := load("res://data/biomes/moonfen_flora.tres") as FloraConfig
+	var models_backup := flora_cfg.tree_models
+	flora_cfg.tree_models = []
 	for tier in [&"low", &"high"]:
 		QualityProfile.force_tier(tier)
 		PlayerProfile.path = "user://test_profile_art.json"
@@ -104,6 +108,7 @@ func test_low_has_no_leaf_cards_high_does() -> void:
 		main.free()
 		_nodes.erase(main)
 		PlayerProfile.path = PlayerProfile.DEFAULT_PATH
+	flora_cfg.tree_models = models_backup
 	_done()
 
 

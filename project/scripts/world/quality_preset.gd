@@ -64,3 +64,5 @@ extends Resource
 ## skipped; `ruin_density` scales how many scatter spots are used.
 @export var ruin_prop_max_tris: int = 3000
 @export_range(0.0, 1.0) var ruin_density: float = 1.0
+## Different ruin models per route (each is a draw call): the first N of the RuinDressing list.
+@export var ruin_kinds_max: int = 10

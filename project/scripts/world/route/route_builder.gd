@@ -358,6 +358,8 @@ func _dress() -> void:
 	rng.seed = dressing.seed_value
 	var kinds: Array[Dictionary] = []
 	for sc in dressing.scatter_models:
+		if kinds.size() >= preset.ruin_kinds_max:
+			break
 		var b := _bake_ruin(sc, max_tris)
 		if not b.is_empty():
 			kinds.append(b)

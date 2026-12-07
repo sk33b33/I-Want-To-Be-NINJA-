@@ -192,3 +192,28 @@ func test_verdant_plants_the_imported_trees_lighter_on_low() -> void:
 	PlayerProfile.path = PlayerProfile.DEFAULT_PATH
 	_done()
 
+
+
+## Stage 5A (other jungles): the living trees of Emberwild, Moonfen and Stormcrag are the imported
+## models too (tinted for each jungle); the Moonfen/Emberwild/Stormcrag data lists them.
+func test_every_jungle_plants_the_imported_trees() -> void:
+	QualityProfile.force_tier(&"high")
+	for row in [["emberwild", "res://scenes/main/expedition_emberwild.tscn"], ["moonfen", "res://scenes/main/expedition_moonfen.tscn"],
+			["stormcrag", "res://scenes/main/expedition_stormcrag.tscn"]]:
+		var cfg := load("res://data/biomes/%s_flora.tres" % row[0]) as FloraConfig
+		check(cfg.tree_models.size() >= 5 and cfg.tree_model_atlas != null, "%s lists the tree models" % row[0])
+		PlayerProfile.path = "user://test_profile_art.json"
+		var main := instantiate(row[1])
+		await process_frames(2)
+		var flora := main.find_children("*", "FloraScatter", true, false)[0] as FloraScatter
+		var kinds := 0
+		for mmi in flora.find_children("JungleTrees*", "MultiMeshInstance3D", true, false):
+			var mat := (mmi as MultiMeshInstance3D).multimesh.mesh.surface_get_material(0) as ShaderMaterial
+			if mat and Cc0Surfaces.shader_name(mat) == "model_foliage":
+				kinds += 1
+		check(kinds >= 3, "%s: %d model tree kinds planted" % [row[0], kinds])
+		main.free()
+		_nodes.erase(main)
+	PlayerProfile.path = PlayerProfile.DEFAULT_PATH
+	QualityProfile.force_tier(&"")
+	_done()

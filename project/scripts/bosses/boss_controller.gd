@@ -171,6 +171,7 @@ func _physics_process(delta: float) -> void:
 		State.STALK, State.ATTACK, State.DORMANT:
 			_pitch_target = 0.0
 	_visual.rotation.x = lerpf(_visual.rotation.x, _pitch_target, 1.0 - exp(-8.0 * delta))
+	_animate_body(delta, Vector2(velocity.x, velocity.z).length())
 	velocity.x = move.x
 	velocity.z = move.z
 	velocity.y = -1.0 if is_on_floor() else velocity.y - 24.0 * delta
@@ -180,6 +181,25 @@ func _physics_process(delta: float) -> void:
 			and current_attack.stuns_on_wall and _t > 0.12 and _hit_a_wall():
 		_deactivate_hitboxes()
 		_set_state(State.STUNNED, current_attack.stun_time)
+
+
+## Art pass 5C: the beast breathes and, when it moves, bobs and rolls with its stride. Only the
+## Visual node's height, roll and scale move: collision, hitboxes and attack timing never do.
+var _stride: float = 0.0
+
+
+func _animate_body(delta: float, speed: float) -> void:
+	if definition == null:
+		return
+	var moving := clampf(speed / 4.0, 0.0, 1.0)
+	_stride += speed * delta * definition.gait_stride_rate * TAU
+	var bob := absf(sin(_stride)) * definition.gait_bob * moving
+	var roll := sin(_stride) * deg_to_rad(definition.gait_roll_degrees) * moving
+	var k := 1.0 - exp(-10.0 * delta)
+	_visual.position.y = lerpf(_visual.position.y, bob, k)
+	_visual.rotation.z = lerpf(_visual.rotation.z, roll, k)
+	var breath := sin(_t * definition.breath_rate * TAU) * definition.breath_amount
+	_visual.scale = Vector3(1.0 - breath * 0.5, 1.0 + breath, 1.0 - breath * 0.5)
 
 
 # ---------------------------------------------------------------- behaviour

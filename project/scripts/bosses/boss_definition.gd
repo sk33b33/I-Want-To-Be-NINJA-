@@ -52,3 +52,14 @@ func get_part(part_id: StringName) -> BossPartDefinition:
 		if p.id == part_id:
 			return p
 	return null
+
+@export_group("Life (art pass 5C: visual only, never touches hitboxes or attacks)")
+## Breathing: the body swells and settles this fraction of its height, at this many cycles/second.
+@export var breath_amount: float = 0.014
+@export var breath_rate: float = 0.35
+## Walking: the body bobs this many metres and rolls this many degrees per stride (scales with speed).
+@export var gait_bob: float = 0.09
+@export var gait_roll_degrees: float = 2.2
+## Strides per metre travelled.
+@export var gait_stride_rate: float = 0.55
+

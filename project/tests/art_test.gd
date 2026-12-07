@@ -247,3 +247,25 @@ func test_boulders_are_imported_models_lighter_on_low_with_vertex_colours() -> v
 	PlayerProfile.path = PlayerProfile.DEFAULT_PATH
 	QualityProfile.force_tier(&"")
 	_done()
+
+
+## Art pass 5D: the dojo has a painted backdrop (shader + fireflies), full-screen, behind the panels,
+## never eating clicks, with fewer fireflies on Low.
+func test_dojo_has_a_full_screen_backdrop_that_ignores_clicks_and_fewer_fireflies_on_low() -> void:
+	var counts := {}
+	for tier in [&"low", &"high"]:
+		QualityProfile.force_tier(tier)
+		var b := MenuBackdrop.new()
+		add_node(b)
+		await process_frames(3)
+		var sky := b.get_child(0) as ColorRect
+		check(sky.material is ShaderMaterial and b.size.x > 100.0 and sky.size == b.size, "%s: the sky covers the screen (%s)" % [tier, sky.size])
+		check(b.mouse_filter == Control.MOUSE_FILTER_IGNORE and sky.mouse_filter == Control.MOUSE_FILTER_IGNORE, "%s: it ignores clicks" % tier)
+		counts[tier] = (b.get_node("Fireflies") as CPUParticles2D).amount
+	check(counts[&"low"] < counts[&"high"], "fewer fireflies on Low (%s)" % [counts])
+	QualityProfile.force_tier(&"")
+	var board := instantiate("res://scenes/ui/hunt_board.tscn")
+	await process_frames(3)
+	check(board.get_child(0) is MenuBackdrop, "the dojo's first (back-most) child is the backdrop")
+	board.free()
+	_nodes.erase(board)

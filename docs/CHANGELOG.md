@@ -322,3 +322,4 @@ Owner: "the path to the bosses is too small, it goes too quick — extend it, lo
 - A shrine at the fork entrance of every long route (a first-chasm fall returns there, not to the spawn).
 - Art 5A for the other jungles: Emberwild, Moonfen and Stormcrag plant the CC0 tree models too (tinted per jungle). Ruin props: `ruin_kinds_max` per tier. Performance table re-measured.
 - Art: boulders in all jungles are CC0 rock models (lighter on Low), one model per chunk to keep draw calls flat.
+- Art 5B: route stone blocks are weathered (rounded, chipped, tier detail) instead of plain boxes (collision unchanged). Art 5C: beasts breathe and bob/roll with their stride (visual node only; `BossDefinition` life fields). Art 5D: painted night-jungle backdrop (shader + fireflies) behind the dojo, translucent cards. Not done yet: sculpted shrines/arena gate, new water/sky shaders, in-hunt menus (pause).

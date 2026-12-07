@@ -402,3 +402,27 @@ func test_boss_never_rides_on_the_player() -> void:
 			"the boss stayed put when the player moved away (boss at %s)" % boss.global_position)
 	check(boss.global_position.y < 0.6, "the boss stands on the ground, not on the player (y=%.2f)" % boss.global_position.y)
 
+
+
+## Art pass 5C: the beast breathes and bobs with its stride — on its Visual node only (hitboxes,
+## hurtboxes and attack timing are untouched).
+func test_beast_breathes_and_bobs_without_moving_its_hitboxes() -> void:
+	var nodes := _arena(Vector3(0, 0.05, 14))
+	var boss: Kurogale = nodes[0]
+	var visual := boss.get_node("Visual") as Node3D
+	var hurtbox_pos := (boss.get_node("BodyHurtbox") as Node3D).position
+	var sweep_pos := (boss.get_node("Front/SweepHitbox") as Node3D).position
+	await physics_frames(10)
+	boss.awaken()
+	var min_scale := 9.0
+	var max_scale := 0.0
+	var max_bob := 0.0
+	for i in 60 * 6:
+		await tree.physics_frame
+		min_scale = minf(min_scale, visual.scale.y)
+		max_scale = maxf(max_scale, visual.scale.y)
+		if boss.state == BossController.State.STALK:
+			max_bob = maxf(max_bob, visual.position.y)
+	check(max_scale - min_scale > 0.01, "it breathes (scale.y %.3f..%.3f)" % [min_scale, max_scale])
+	check(max_bob > 0.02, "it bobs while stalking (%.3f m)" % max_bob)
+	check((boss.get_node("BodyHurtbox") as Node3D).position == hurtbox_pos and (boss.get_node("Front/SweepHitbox") as Node3D).position == sweep_pos, "hitboxes and hurtboxes stay where they were")

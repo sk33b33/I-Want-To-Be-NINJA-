@@ -86,10 +86,7 @@ func get_start_button(hunt_id: StringName) -> Button:
 
 
 func _build() -> void:
-	var bg := ColorRect.new()
-	bg.color = Color(0.02, 0.03, 0.035)
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
+	add_child(MenuBackdrop.new())  # Painted night jungle behind the panels (art pass 5D).
 	var margin := MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	for side in ["left", "right", "top", "bottom"]:
@@ -253,7 +250,7 @@ func _hunt_name(id: StringName) -> String:
 func _biome_card(biome: BiomeDefinition) -> Control:
 	var open := is_open(biome, PlayerProfile.load_profile())
 	var accent := biome.accent if open else Color(0.35, 0.35, 0.35)
-	var card := UiStyle.panel(Color(0.04, 0.05, 0.055, 0.95), accent * Color(1, 1, 1, 0.6))
+	var card := UiStyle.panel(Color(0.04, 0.05, 0.055, 0.82), accent * Color(1, 1, 1, 0.6))
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 8)

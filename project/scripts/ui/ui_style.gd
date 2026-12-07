@@ -20,6 +20,9 @@ static func panel(bg: Color = INK, border: Color = Color(1, 1, 1, 0.08)) -> Pane
 	sb.set_border_width_all(2)
 	sb.set_corner_radius_all(10)
 	sb.set_content_margin_all(24)
+	# A soft shadow lifts the panel off the backdrop.
+	sb.shadow_color = Color(0, 0, 0, 0.45)
+	sb.shadow_size = 10
 	p.add_theme_stylebox_override("panel", sb)
 	return p
 

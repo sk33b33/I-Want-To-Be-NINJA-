@@ -25,7 +25,32 @@ func _ready() -> void:
 	_flame = get_node_or_null(flame_path) as GeometryInstance3D
 	_light = get_node_or_null(light_path) as OmniLight3D
 	body_entered.connect(_on_body_entered)
+	_sculpt_shrine()
 	_apply_visual()
+
+
+## Art pass: swap the plain cylinder/box for a stepped, chipped stone altar (a wide step, a
+## plinth, a capstone), built in code with WeatheredBlock. Visual only; the flame keeps its place.
+func _sculpt_shrine() -> void:
+	var base := get_node_or_null("ShrineBase") as MeshInstance3D
+	var cap := get_node_or_null("ShrineCap") as MeshInstance3D
+	if base == null or cap == null:
+		return
+	var mat: Material = base.mesh.material if base.mesh else null
+	var detail := QualityProfile.current().block_detail
+	var sid := int(absf(global_position.x * 7.0 + global_position.z * 3.0))
+	base.mesh = WeatheredBlock.build(Vector3(0.9, 1.0, 0.9), sid, detail)
+	base.material_override = mat
+	base.position = Vector3(0, 0.5 + 0.2, 0)
+	cap.mesh = WeatheredBlock.build(Vector3(1.25, 0.22, 1.25), sid + 1, detail)
+	cap.material_override = mat
+	cap.position = Vector3(0, 1.31, 0)
+	var step := MeshInstance3D.new()
+	step.name = "ShrineStep"
+	step.mesh = WeatheredBlock.build(Vector3(1.9, 0.2, 1.9), sid + 2, detail)
+	step.material_override = mat
+	step.position = Vector3(0, 0.1, 0)
+	add_child(step)
 
 
 ## Respawn transform: slightly in front of the shrine, facing along the route.

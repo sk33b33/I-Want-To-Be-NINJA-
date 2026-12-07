@@ -321,3 +321,4 @@ Owner: "the path to the bosses is too small, it goes too quick — extend it, lo
 - Life bar is green; red shows only the health just lost and drains after 0.6 s. New stamina bar: sprint drains it, empty = running until it recovers. Touch "DASH" button renamed SPRINT.
 - A shrine at the fork entrance of every long route (a first-chasm fall returns there, not to the spawn).
 - Art 5A for the other jungles: Emberwild, Moonfen and Stormcrag plant the CC0 tree models too (tinted per jungle). Ruin props: `ruin_kinds_max` per tier. Performance table re-measured.
+- Art: boulders in all jungles are CC0 rock models (lighter on Low), one model per chunk to keep draw calls flat.

@@ -66,3 +66,5 @@ extends Resource
 @export_range(0.0, 1.0) var ruin_density: float = 1.0
 ## Different ruin models per route (each is a draw call): the first N of the RuinDressing list.
 @export var ruin_kinds_max: int = 10
+## Imported boulder models above this triangle count are not used (art pass).
+@export var rock_model_max_tris: int = 2000

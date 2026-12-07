@@ -18,6 +18,12 @@ extends Resource
 ## Mushroom cap glow colours (one MultiMesh variant per colour).
 @export var mushroom_glows: Array[Color] = [Color(0.15, 0.95, 0.8), Color(1.0, 0.45, 0.12), Color(0.6, 0.25, 1.0)]
 
+@export_group("Rock models (art pass; CC0 models in assets/models/cc0/rocks)")
+## Imported boulder models (empty = the code-built rock). Each is scaled to `rock_model_width`
+## metres across; the tier picks the ones under QualityPreset.rock_model_max_tris.
+@export var rock_models: Array[PackedScene] = []
+@export var rock_model_width: float = 2.2
+
 @export_group("Trees")
 @export var jungle_tree_count: int = 95
 @export var dead_tree_count: int = 35

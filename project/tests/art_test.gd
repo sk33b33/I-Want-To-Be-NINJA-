@@ -217,3 +217,33 @@ func test_every_jungle_plants_the_imported_trees() -> void:
 	PlayerProfile.path = PlayerProfile.DEFAULT_PATH
 	QualityProfile.force_tier(&"")
 	_done()
+
+
+## Art pass (rocks): boulders are the imported (CC0) rock models, fewer/lighter on Low, with
+## vertex colours (the rock material reads them: without they rendered blown-out white).
+func test_boulders_are_imported_models_lighter_on_low_with_vertex_colours() -> void:
+	var counts := {}
+	for tier in [&"low", &"high"]:
+		QualityProfile.force_tier(tier)
+		PlayerProfile.path = "user://test_profile_art.json"
+		var main := instantiate("res://scenes/main/expedition_moonfen.tscn")
+		await process_frames(2)
+		var cap := QualityProfile.current().rock_model_max_tris
+		var kinds := {}
+		for mmi in main.find_children("Rock*_*", "MultiMeshInstance3D", true, false):
+			var mesh := (mmi as MultiMeshInstance3D).multimesh.mesh
+			var kind := String((mmi as Node).name).split("_")[0]
+			if kind == "Rock":
+				continue  # The code-built fallback rock.
+			kinds[kind] = true
+			var tris := mesh.get_faces().size() / 3
+			check(tris <= cap, "%s: a boulder with %d triangles (cap %d)" % [tier, tris, cap])
+			var arr := mesh.surface_get_arrays(0)
+			check((arr[Mesh.ARRAY_COLOR] as PackedColorArray).size() > 0, "%s: boulder has vertex colours" % tier)
+		counts[tier] = kinds.size()
+		main.free()
+		_nodes.erase(main)
+	check(counts[&"low"] >= 2 and counts[&"low"] < counts[&"high"], "Low uses fewer boulder models than High (%s)" % [counts])
+	PlayerProfile.path = PlayerProfile.DEFAULT_PATH
+	QualityProfile.force_tier(&"")
+	_done()

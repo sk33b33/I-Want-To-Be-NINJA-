@@ -259,6 +259,7 @@ func area_scale() -> float:
 
 func _place_ground_cover() -> void:
 	var cfg := config
+	_rock_models = _bake_rock_models()
 	var k := _preset.flora_density * area_scale()
 	_scatter("Grass", int(cfg.grass_count * k), 2.2, 0.8, 1.4)
 	_scatter("Fern", int(cfg.fern_count * k), 3.5, 0.7, 1.5)
@@ -285,16 +286,54 @@ func _place_ground_cover() -> void:
 		"Broadleaf": ProceduralMeshes.broadleaf(_variant_rng(3), leaf_material),
 		"Rock": ProceduralMeshes.rock(_variant_rng(4), rock_material),
 	}
+	for i in _rock_models.size():
+		meshes["Rock%d" % i] = _rock_models[i]
 	for i in cfg.mushroom_glows.size():
 		meshes["Mushroom%d" % i] = ProceduralMeshes.mushroom_cluster(_variant_rng(10 + i), cfg.mushroom_glows[i], fungus_material)
 	for kind: String in _buckets.keys():
-		var draw := cfg.rock_draw_distance if kind == "Rock" else cfg.ground_cover_draw_distance
+		var draw := cfg.rock_draw_distance if kind.begins_with("Rock") else cfg.ground_cover_draw_distance
 		draw *= _preset.draw_distance_scale
 		var per_chunk: Dictionary = _buckets[kind]
 		for chunk: Vector2i in per_chunk.keys():
-			_spawn_multimesh("%s_%d_%d" % [kind, chunk.x, chunk.y], meshes[kind], per_chunk[chunk], draw, kind == "Rock")
-			if kind == "Rock":
+			_spawn_multimesh("%s_%d_%d" % [kind, chunk.x, chunk.y], meshes[kind], per_chunk[chunk], draw, kind.begins_with("Rock"))
+			if kind.begins_with("Rock"):
 				_add_rock_collision(per_chunk[chunk])
+
+
+var _rock_models: Array[Mesh] = []
+
+
+## The imported boulders under this tier's triangle cap, each merged to one mesh, scaled to
+## `rock_model_width` across, sunk a little into the ground, with the jungle's rock material.
+func _bake_rock_models() -> Array[Mesh]:
+	var out: Array[Mesh] = []
+	for sc in config.rock_models:
+		var m := ModelBaker.merge(sc)
+		if m == null or m.get_faces().size() / 3 > _preset.rock_model_max_tris:
+			continue
+		var aabb := m.get_aabb()
+		var s := config.rock_model_width / maxf(maxf(aabb.size.x, aabb.size.z), 0.001)
+		var xf := Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * s), Vector3(-aabb.get_center().x * s, -aabb.position.y * s - 0.1, -aabb.get_center().z * s))
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		st.append_from(m, 0, xf)
+		st.generate_normals()
+		var shaped := st.commit()
+		# The rock material reads vertex colours (palette: mossy top, grey underside, like the code-built rock).
+		var arr := shaped.surface_get_arrays(0)
+		var verts := arr[Mesh.ARRAY_VERTEX] as PackedVector3Array
+		var top := Color(0.11, 0.18, 0.08)
+		var bottom := Color(0.2, 0.2, 0.21)
+		var cols := PackedColorArray()
+		var height := maxf(shaped.get_aabb().size.y, 0.001)
+		for v in verts:
+			cols.append(bottom.lerp(top, clampf((v.y - shaped.get_aabb().position.y) / height, 0.0, 1.0)))
+		arr[Mesh.ARRAY_COLOR] = cols
+		var baked := ArrayMesh.new()
+		baked.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		baked.surface_set_material(0, rock_material)
+		out.append(baked)
+	return out
 
 
 ## Boulders are solid (the owner walked through them): one body per chunk with a cylinder per rock
@@ -339,7 +378,13 @@ func _scatter(kind: String, count: int, min_route: float, min_scale: float, max_
 		# Boulders are solid: keep them off the walking paths and off the hidden shrines.
 		if kind == "Rock" and scale >= ROCK_SOLID_SCALE and (_near_path(p.x, p.y, 1.0 + 1.1 * scale + 1.0) or _near_secret(p.x, p.y)):
 			continue
-		_add(kind, _ground_transform(p.x, p.y, scale, align))
+		var bucket := kind
+		if kind == "Rock" and not _rock_models.is_empty():
+			# One model per chunk (not per rock): a chunk stays one draw call, as with the code-built rock.
+			var cx := floori(p.x / config.chunk_size)
+			var cz := floori(p.y / config.chunk_size)
+			bucket = "Rock%d" % ((absi(cx * 7 + cz * 13)) % _rock_models.size())
+		_add(bucket, _ground_transform(p.x, p.y, scale, align))
 
 
 func _place_logs() -> void:

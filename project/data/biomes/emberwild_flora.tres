@@ -1,9 +1,13 @@
-[gd_resource type="Resource" script_class="FloraConfig" load_steps=8 format=3]
+[gd_resource type="Resource" script_class="FloraConfig" load_steps=12 format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/cc0/rocks/smallstone01.glb" id="1_ji8tl"]
 [ext_resource type="Script" path="res://scripts/world/flora_config.gd" id="1_pdcfo"]
+[ext_resource type="PackedScene" path="res://assets/models/cc0/rocks/stone01.glb" id="2_1u4yr"]
 [ext_resource type="Texture2D" path="res://assets/models/cc0/amazon_trees/amazon_trees_atlas.png" id="2_3xe16"]
+[ext_resource type="PackedScene" path="res://assets/models/cc0/rocks/squarerock01.glb" id="3_myn4a"]
 [ext_resource type="PackedScene" path="res://assets/models/cc0/amazon_trees/young_twisted.fbx" id="3_vpnvf"]
 [ext_resource type="PackedScene" path="res://assets/models/cc0/amazon_trees/young_thick.fbx" id="4_1og08"]
+[ext_resource type="PackedScene" path="res://assets/models/cc0/rocks/grouprocks01.glb" id="4_ohs3q"]
 [ext_resource type="PackedScene" path="res://assets/models/cc0/amazon_trees/young_slim.fbx" id="5_tw3qn"]
 [ext_resource type="PackedScene" path="res://assets/models/cc0/amazon_trees/tree_bigbark.fbx" id="6_ji8tl"]
 [ext_resource type="PackedScene" path="res://assets/models/cc0/amazon_trees/tree_ancient.fbx" id="7_1u4yr"]
@@ -17,6 +21,7 @@ broadleaf_count = 120
 mushroom_count = 380
 rock_count = 900
 mushroom_glows = Array[Color]([Color(1, 0.45, 0.1, 1), Color(1, 0.2, 0.05, 1), Color(1, 0.75, 0.2, 1)])
+rock_models = Array[PackedScene]([ExtResource("1_ji8tl"), ExtResource("2_1u4yr"), ExtResource("3_myn4a"), ExtResource("4_ohs3q")])
 jungle_tree_count = 25
 dead_tree_count = 85
 tree_models = Array[PackedScene]([ExtResource("3_vpnvf"), ExtResource("4_1og08"), ExtResource("5_tw3qn"), ExtResource("6_ji8tl"), ExtResource("7_1u4yr")])

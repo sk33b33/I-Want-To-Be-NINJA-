@@ -68,3 +68,5 @@ extends Resource
 @export var ruin_kinds_max: int = 10
 ## Imported boulder models above this triangle count are not used (art pass).
 @export var rock_model_max_tris: int = 2000
+## Weathered stone blocks on the long routes (WeatheredBlock): subdivisions per metre.
+@export var block_detail: float = 2.0

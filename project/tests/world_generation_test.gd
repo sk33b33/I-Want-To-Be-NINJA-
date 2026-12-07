@@ -160,3 +160,24 @@ func test_far_trees_boulders_and_logs_are_solid() -> void:
 	main.free()
 	_nodes.erase(main)
 	PlayerProfile.path = PlayerProfile.DEFAULT_PATH
+
+
+## Art pass 5B: route stone blocks are weathered (rounded, chipped) instead of plain boxes — but never
+## bigger than the collision box they replace, facing outward, finer on higher tiers.
+func test_weathered_blocks_stay_inside_their_box_face_outward_and_scale_with_detail() -> void:
+	var size := Vector3(6.0, 1.0, 3.0)
+	var low := WeatheredBlock.build(size, 7, 1.0)
+	var high := WeatheredBlock.build(size, 7, 3.0)
+	var box := AABB(-size * 0.5 - Vector3.ONE * 0.001, size + Vector3.ONE * 0.002)
+	check(box.encloses(high.get_aabb()), "the mesh stays inside its collision box (%s)" % high.get_aabb())
+	check(high.get_aabb().size.x > size.x - 0.1 and high.get_aabb().size.y > size.y - 0.1, "and still fills it (flat faces reach the box)")
+	check(high.get_faces().size() > low.get_faces().size() * 2, "High is finer than Low (%d vs %d triangles)" % [high.get_faces().size() / 3, low.get_faces().size() / 3])
+	check(low.get_faces().size() / 3 >= 12 and low.get_faces().size() / 3 <= 400, "Low is a cheap chamfered box (%d triangles)" % [low.get_faces().size() / 3])
+	var arrays := high.surface_get_arrays(0)
+	var verts := arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array
+	var norms := arrays[Mesh.ARRAY_NORMAL] as PackedVector3Array
+	var outward := 0
+	for i in verts.size():
+		if norms[i].dot(verts[i]) > 0.0:
+			outward += 1
+	check(outward > verts.size() * 0.98, "normals face outward (%d of %d)" % [outward, verts.size()])

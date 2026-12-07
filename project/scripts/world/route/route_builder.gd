@@ -119,9 +119,12 @@ func _box(label: String, p: RoutePiece, mat: Material, climbable: bool) -> Node3
 	col.shape = shape
 	body.add_child(col)
 	var mi := MeshInstance3D.new()
-	var mesh := BoxMesh.new()
-	mesh.size = p.size
-	mi.mesh = mesh
+	if mat == wood_material:
+		var plain := BoxMesh.new()  # Wooden beams stay plain planks.
+		plain.size = p.size
+		mi.mesh = plain
+	else:
+		mi.mesh = WeatheredBlock.build(p.size, hash(label), QualityProfile.current().block_detail)
 	mi.material_override = mat
 	body.add_child(mi)
 	return body

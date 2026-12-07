@@ -32,3 +32,4 @@ ruin_prop_max_tris = 520
 ruin_density = 0.5
 ruin_kinds_max = 3
 rock_model_max_tris = 400
+block_detail = 1.0

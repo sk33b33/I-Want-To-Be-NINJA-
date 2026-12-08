@@ -24,6 +24,14 @@ extends Resource
 @export var rock_models: Array[PackedScene] = []
 @export var rock_model_width: float = 2.2
 
+@export_group("Fern models (art pass; CC0 model + leaf texture in assets/models/cc0/plants)")
+## Imported fern (empty = the code-built fern). Scaled to `fern_model_width` metres across, with the
+## leaf atlas tinted per jungle; only on tiers whose QualityPreset.fern_model_max_tris allows it.
+@export var fern_models: Array[PackedScene] = []
+@export var fern_atlas: Texture2D
+@export var fern_model_width: float = 1.7
+@export var fern_model_tint: Color = Color(1, 1, 1)
+
 @export_group("Trees")
 @export var jungle_tree_count: int = 95
 @export var dead_tree_count: int = 35

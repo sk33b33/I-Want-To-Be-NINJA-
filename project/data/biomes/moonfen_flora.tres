@@ -1,7 +1,9 @@
-[gd_resource type="Resource" script_class="FloraConfig" load_steps=13 format=3]
+[gd_resource type="Resource" script_class="FloraConfig" load_steps=15 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/models/cc0/rocks/smallstone01.glb" id="1_g16d0"]
+[ext_resource type="Texture2D" path="res://assets/models/cc0/plants/fern_atlas.png" id="1_gqpx5"]
 [ext_resource type="Script" path="res://scripts/world/flora_config.gd" id="1_ofvpj"]
+[ext_resource type="PackedScene" path="res://assets/models/cc0/plants/tropicfern01.glb" id="2_4fmue"]
 [ext_resource type="PackedScene" path="res://assets/models/cc0/rocks/stone01.glb" id="2_7l8er"]
 [ext_resource type="Texture2D" path="res://assets/models/cc0/amazon_trees/amazon_trees_atlas.png" id="2_28xxf"]
 [ext_resource type="PackedScene" path="res://assets/models/cc0/amazon_trees/young_twisted.fbx" id="3_4dmhv"]
@@ -23,6 +25,9 @@ mushroom_count = 520
 rock_count = 420
 mushroom_glows = Array[Color]([Color(0.6, 0.3, 1, 1), Color(0.3, 0.85, 1, 1), Color(0.85, 0.4, 1, 1)])
 rock_models = Array[PackedScene]([ExtResource("1_g16d0"), ExtResource("2_7l8er"), ExtResource("3_gqpx5"), ExtResource("4_4fmue")])
+fern_models = Array[PackedScene]([ExtResource("2_4fmue")])
+fern_atlas = ExtResource("1_gqpx5")
+fern_model_tint = Color(0.4, 0.62, 0.72, 1)
 jungle_tree_count = 55
 dead_tree_count = 70
 tree_models = Array[PackedScene]([ExtResource("3_4dmhv"), ExtResource("4_bjin3"), ExtResource("5_ebe5g"), ExtResource("6_g16d0"), ExtResource("7_7l8er"), ExtResource("8_gqpx5")])

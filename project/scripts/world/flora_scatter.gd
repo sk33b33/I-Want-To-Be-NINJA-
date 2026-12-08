@@ -282,7 +282,7 @@ func _place_ground_cover() -> void:
 		_add(kind, _ground_transform(p.x, p.y, _rng.randf_range(0.7, 1.6)))
 	var meshes := {
 		"Grass": ProceduralMeshes.grass_clump(_variant_rng(1), grass_material),
-		"Fern": ProceduralMeshes.fern(_variant_rng(2), grass_material),
+		"Fern": _fern_model_mesh(),
 		"Broadleaf": ProceduralMeshes.broadleaf(_variant_rng(3), leaf_material),
 		"Rock": ProceduralMeshes.rock(_variant_rng(4), rock_material),
 	}
@@ -301,6 +301,35 @@ func _place_ground_cover() -> void:
 
 
 var _rock_models: Array[Mesh] = []
+
+
+## The imported fern (art pass) on tiers that can afford it, else the code-built one. One mesh,
+## scaled to `fern_model_width`, sitting on the ground, with the textured leaf shader.
+func _fern_model_mesh() -> Mesh:
+	var cfg := config
+	var fallback := ProceduralMeshes.fern(_variant_rng(2), grass_material)
+	if cfg.fern_models.is_empty() or cfg.fern_atlas == null or _preset.fern_model_max_tris <= 0:
+		return fallback
+	var m := ModelBaker.merge(cfg.fern_models[0])
+	if m == null or m.get_faces().size() / 3 > _preset.fern_model_max_tris:
+		return fallback
+	var aabb := m.get_aabb()
+	var s := cfg.fern_model_width / maxf(maxf(aabb.size.x, aabb.size.z), 0.001)
+	var xf := Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * s), Vector3(-aabb.get_center().x * s, -aabb.position.y * s, -aabb.get_center().z * s))
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.append_from(m, 0, xf)
+	st.generate_normals()
+	var out := st.commit()
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://shaders/model_foliage.gdshader")
+	mat.set_shader_parameter("atlas", cfg.fern_atlas)
+	mat.set_shader_parameter("tint", cfg.fern_model_tint)
+	mat.set_shader_parameter("sway_height", 0.8)
+	mat.set_shader_parameter("wind_strength", 0.12)
+	mat.set_shader_parameter("alpha_cut", 0.4)
+	out.surface_set_material(0, mat)
+	return out
 
 
 ## The imported boulders under this tier's triangle cap, each merged to one mesh, scaled to

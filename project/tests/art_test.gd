@@ -254,6 +254,32 @@ func test_boulders_are_imported_models_lighter_on_low_with_vertex_colours() -> v
 	_done()
 
 
+## Art pass: ferns are the imported CC0 model (textured leaf shader) on Medium/High, the cheap
+## code-built fern on Low (ferns are the most numerous ground cover).
+func test_ferns_are_imported_models_except_on_low() -> void:
+	PlayerProfile.path = "user://test_profile_art.json"
+	var textured := {}
+	for tier in [&"low", &"high"]:
+		QualityProfile.force_tier(tier)
+		var main := instantiate("res://scenes/main/main.tscn")
+		await process_frames(2)
+		var found := false
+		for mmi in main.find_children("Fern_*", "MultiMeshInstance3D", true, false):
+			found = true
+			var mesh := (mmi as MultiMeshInstance3D).multimesh.mesh
+			textured[tier] = mesh.surface_get_material(0) is ShaderMaterial and (mesh.surface_get_material(0) as ShaderMaterial).shader.resource_path.ends_with("model_foliage.gdshader")
+			check(mesh.get_faces().size() / 3 <= maxi(QualityProfile.current().fern_model_max_tris, 400), "%s: fern within its cap" % tier)
+			break
+		check(found, "%s: ferns are scattered" % tier)
+		main.free()
+		_nodes.erase(main)
+	check(textured.get(&"high", false), "High uses the textured fern model")
+	check(not textured.get(&"low", true), "Low keeps the code-built fern")
+	PlayerProfile.path = PlayerProfile.DEFAULT_PATH
+	QualityProfile.force_tier(&"")
+	_done()
+
+
 ## Art pass 5D: the dojo has a painted backdrop (shader + fireflies), full-screen, behind the panels,
 ## never eating clicks, with fewer fireflies on Low.
 func test_dojo_has_a_full_screen_backdrop_that_ignores_clicks_and_fewer_fireflies_on_low() -> void:

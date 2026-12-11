@@ -32,7 +32,7 @@ const SETS := {
 			"hint": "Near the serpent's water, east of the path, a spire rises from the fen."},
 	],
 	"stormcrag": [
-		{"id": &"crag_nook_west", "name": "Wind Shelter", "kind": SecretDefinition.Kind.NOOK, "pos": Vector2(-18, -10), "gap": Vector2(1, 0),
+		{"id": &"crag_nook_west", "name": "Wind Shelter", "kind": SecretDefinition.Kind.NOOK, "pos": Vector2(-14, -6), "gap": Vector2(1, 0),
 			"hint": "Below the cliff, west of the path, stones shelter something from the wind."},
 		{"id": &"crag_pillar_east", "name": "Thunder Post", "kind": SecretDefinition.Kind.PILLAR, "pos": Vector2(13, -84), "height": 5.0,
 			"hint": "After the ridge, east of the path, a post that lightning never hits. Climb it."},

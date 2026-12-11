@@ -142,3 +142,13 @@ func test_wall_jump_pushes_away_from_wall() -> void:
 	await physics_frames(10)
 	check(_state(p) == TraversalComponent.State.NONE, "left the wall")
 	check(p.global_position.z > z0 + 0.5, "pushed away from the wall (dz=%.2f)" % (p.global_position.z - z0))
+
+
+## Climbing sideways follows the screen: a camera that looks at the player from the wall's side
+## mirrors stick-left/right; a camera behind the player or along the wall keeps the raw stick.
+func test_sideways_climb_follows_the_screen() -> void:
+	var wall_n := Vector3(0, 0, 1)  # The wall faces +Z; the player hangs on its +Z side.
+	check_near(TraversalComponent.screen_side(1.0, Vector3(0, 0, -1), wall_n), 1.0, 0.001, "camera behind the player: raw")
+	check_near(TraversalComponent.screen_side(1.0, Vector3(0, 0, 1), wall_n), -1.0, 0.001, "camera in front of the wall: mirrored")
+	check_near(TraversalComponent.screen_side(1.0, Vector3(1, 0, 0), wall_n), 1.0, 0.001, "camera along the wall: raw")
+	check_near(TraversalComponent.screen_side(-0.5, Vector3(0.1, -0.2, 1), wall_n), 0.5, 0.001, "tilted camera, mirrored")

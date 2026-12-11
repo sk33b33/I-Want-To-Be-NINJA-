@@ -153,6 +153,10 @@ func get_facing() -> Vector3:
 	return f.normalized() if f.length() > 0.001 else Vector3.FORWARD
 
 
+func has_camera_rig() -> bool:
+	return _camera_rig != null
+
+
 ## Yaw-only camera basis (identity without a camera rig).
 func get_camera_basis() -> Basis:
 	return _camera_rig.get_yaw_basis() if _camera_rig else Basis.IDENTITY

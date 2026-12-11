@@ -46,6 +46,16 @@ func physics_update(delta: float, input: Vector2, wish: Vector3) -> bool:
 	return _try_enter(wish)
 
 
+## Sideways climbing follows the SCREEN: when the camera looks at the player from the wall's side
+## (it was turned right round, e.g. after a wall jump), stick-right would send the player to the
+## left on screen, so it is mirrored. A camera along the wall keeps the raw stick (no clear side).
+static func screen_side(stick_x: float, cam_forward: Vector3, wall_normal: Vector3) -> float:
+	var flat := Vector3(cam_forward.x, 0.0, cam_forward.z)
+	if flat.length() < 0.001:
+		return stick_x
+	return -stick_x if flat.normalized().dot(wall_normal) > 0.5 else stick_x
+
+
 ## Cancel any traversal state (used on respawn).
 func reset() -> void:
 	_set_state(State.NONE)
@@ -127,6 +137,8 @@ func _update_climb(delta: float, input: Vector2) -> void:
 
 	var right := (-n).cross(Vector3.UP).normalized()
 	var side := input.x
+	if body.has_camera_rig():
+		side = screen_side(side, body.get_camera_basis() * Vector3.FORWARD, n)
 	if absf(side) > 0.05:
 		var side_probe := chest + right * signf(side) * (config.body_radius + 0.15)
 		if _ray(side_probe, side_probe - n * probe, config.climbable_mask).is_empty():

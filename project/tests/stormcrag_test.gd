@@ -177,6 +177,11 @@ func test_stormcrag_has_every_distinct_hazard_and_its_own_look() -> void:
 	check((main.get_node("Level/Hazards/GaleGust") as GustZone).traction < 0.5, "the ridge is slick")
 	var cliff := main.get_node("Level/RouteGeometry/CragCliff") as CSGBox3D
 	check(cliff.collision_layer & 4 != 0, "the cliff is climbable")
+	# The plateau cannot be walked around: cliff and plateau span the whole map width (±80 m).
+	var plateau := main.get_node("Level/RouteGeometry/StormPlateau") as CSGBox3D
+	check(cliff.size.x >= 160.0 and plateau.size.x >= 160.0, "cliff and plateau span the map (%s, %s)" % [cliff.size.x, plateau.size.x])
+	var caller_shape := (main.get_node("Level/Hazards/StormCaller").get_child(0) as CollisionShape3D).shape as BoxShape3D
+	check(caller_shape.size.x >= 160.0, "the storm covers the whole plateau")
 	for g in ["fire_vents", "sinking_stones", "sinking_rafts", "fog_zones", "poison_pools"]:
 		check(t.get_nodes_in_group(g).is_empty(), "no %s reused" % g)
 	var boss := main.get_node("Level/Boss") as BossController

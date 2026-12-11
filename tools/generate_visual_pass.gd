@@ -3013,9 +3013,10 @@ func _stormcrag_level() -> void:
 	var hazards := Node3D.new()
 	hazards.name = "Hazards"
 	_root.add_child(hazards)
-	# 1) Cliff: climbable face up to the storm plateau (top at y 4).
-	_climb_box("CragCliff", Vector3(16, 5, 2), Vector3(0, 1.5, -10.5))
-	_box("StormPlateau", Vector3(16, 5, 28), Vector3(0, 1.5, -25.5), "crag_stone")
+	# 1) Cliff: climbable face up to the storm plateau (top at y 4). Both span the whole map width
+	# (170 m): the plateau can't be walked around (its climb, storm and shelters are the way).
+	_climb_box("CragCliff", Vector3(170, 5, 2), Vector3(0, 1.5, -10.5))
+	_box("StormPlateau", Vector3(170, 5, 28), Vector3(0, 1.5, -25.5), "crag_stone")
 	# 2) Storm plateau: lightning chases anyone standing in the open; two overhangs give shelter.
 	var caller := Area3D.new()
 	caller.name = "StormCaller"
@@ -3023,7 +3024,7 @@ func _stormcrag_level() -> void:
 	caller.set("warning_material", load(MAT + "lightning_warning.tres"))
 	caller.set("bolt_material", load(MAT + "bolt_flame.tres"))
 	var cc := CollisionShape3D.new()
-	cc.shape = _box_shape(Vector3(16, 4, 28))
+	cc.shape = _box_shape(Vector3(170, 4, 28))
 	caller.add_child(cc)
 	caller.position = Vector3(0, 6.0, -25.5)
 	hazards.add_child(caller)

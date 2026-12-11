@@ -83,7 +83,7 @@ material = ExtResource("24_cdwsd")
 size = Vector2(0.025, 0.7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_d84os"]
-size = Vector3(16, 4, 28)
+size = Vector3(170, 4, 28)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2nn0s"]
 size = Vector3(3.2, 2.2, 2.6)
@@ -192,14 +192,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -10.5)
 use_collision = true
 collision_layer = 5
 collision_mask = 0
-size = Vector3(16, 5, 2)
+size = Vector3(170, 5, 2)
 material = ExtResource("26_3fvnr")
 
 [node name="StormPlateau" type="CSGBox3D" parent="RouteGeometry"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -25.5)
 use_collision = true
 collision_mask = 0
-size = Vector3(16, 5, 28)
+size = Vector3(170, 5, 28)
 material = ExtResource("12_qxne4")
 
 [node name="ShelterARoof" type="CSGBox3D" parent="RouteGeometry"]

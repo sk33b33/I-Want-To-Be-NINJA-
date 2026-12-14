@@ -17,7 +17,7 @@ const ENTER_FADE_OUT := 0.45
 ## Logo cards in order. `cover` = the art fills the screen (cropping a little on other shapes);
 ## otherwise it is centred on `bg` (a logo on a flat colour).
 const LOGOS: Array[Dictionary] = [
-	{"file": "sk33b33.jpg", "bg": Color(0, 0, 0), "cover": false, "fade_in": 0.8, "hold": 1.8, "fade_out": 0.8},
+	{"file": "sk33b33.png", "bg": Color(0, 0, 0), "cover": false, "fade_in": 0.8, "hold": 1.8, "fade_out": 0.8},
 	{"file": "godot.jpg", "bg": Color(0.27, 0.28, 0.46), "cover": true, "fade_in": 0.8, "hold": 1.5, "fade_out": 0.8},
 	{"file": "claude.png", "bg": Color(1, 1, 1), "cover": false, "fade_in": 0.8, "hold": 1.5, "fade_out": 0.8},
 ]

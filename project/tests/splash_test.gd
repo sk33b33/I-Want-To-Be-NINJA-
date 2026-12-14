@@ -34,7 +34,7 @@ func test_logos_run_in_order_then_the_title_waits_for_a_tap() -> void:
 			order.append(SplashScreen.LOGOS[sp.logo_index]["file"])
 		sp.advance(0.1)
 		guard += 1
-	check(order == ["sk33b33.jpg", "godot.jpg", "claude.png"], "SK33B33, then Godot, then Claude (%s)" % [order])
+	check(order == ["sk33b33.png", "godot.jpg", "claude.png"], "SK33B33, then Godot, then Claude (%s)" % [order])
 	check(sp.phase == SplashScreen.Phase.TITLE, "then the title screen")
 	sp.advance(5.0)
 	check(sp.phase == SplashScreen.Phase.TITLE, "the title waits for the player")

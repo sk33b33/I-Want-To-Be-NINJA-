@@ -16,7 +16,8 @@ config/icon="res://assets/icon.png"
 config/description="3D jungle ninja hunting adventure (Phase 1 graybox)."
 run/main_scene="res://scenes/ui/splash.tscn"
 boot_splash/bg_color=Color(0, 0, 0, 1)
-boot_splash/show_image=false
+boot_splash/image="res://assets/ui/splash/sk33b33.png"
+boot_splash/fullsize=false
 config/features=PackedStringArray("4.5")
 
 [debug]

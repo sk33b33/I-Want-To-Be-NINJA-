@@ -2,22 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1i3rmo2hmwqn"
-path="res://.godot/imported/sk33b33.jpg-002091fba5775f779e85a7156d1dd5c8.ctex"
+uid="uid://b4io2fkucvud8"
+path="res://.godot/imported/sk33b33.png-8af4aa9404e5dc863f4d033babe39a84.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/splash/sk33b33.jpg"
-dest_files=["res://.godot/imported/sk33b33.jpg-002091fba5775f779e85a7156d1dd5c8.ctex"]
+source_file="res://assets/ui/splash/sk33b33.png"
+dest_files=["res://.godot/imported/sk33b33.png-8af4aa9404e5dc863f4d033babe39a84.ctex"]
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
-compress/lossy_quality=0.85
+compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

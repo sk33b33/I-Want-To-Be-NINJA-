@@ -16,6 +16,7 @@ You are the lead game-development assistant for **I want to be NINJA**, a 3D jun
 - Be mindful of performance: target configurable quality settings, instancing, LODs, occlusion, limited particle counts, and readable silhouettes.
 - Do not add paid assets, external services, or licensed content without asking. Track asset source/license in `assets/ASSET_LEDGER.md`.
 - Ask before making irreversible changes, deleting user work, or adding dependencies.
+- Produce the Android APK and Windows build zip ONLY when the owner asks for them (not after every change).
 - Use clear naming, typed GDScript where practical, comments for non-obvious logic, and small reusable components.
 
 ## Working loop

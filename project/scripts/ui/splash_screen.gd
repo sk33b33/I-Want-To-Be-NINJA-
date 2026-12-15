@@ -19,7 +19,7 @@ const ENTER_FADE_OUT := 0.45
 const LOGOS: Array[Dictionary] = [
 	{"file": "sk33b33.png", "bg": Color(0, 0, 0), "cover": false, "fade_in": 0.8, "hold": 1.8, "fade_out": 0.8},
 	{"file": "godot.jpg", "bg": Color(0.27, 0.28, 0.46), "cover": true, "fade_in": 0.8, "hold": 1.5, "fade_out": 0.8},
-	{"file": "claude.png", "bg": Color(1, 1, 1), "cover": false, "fade_in": 0.8, "hold": 1.5, "fade_out": 0.8},
+	{"file": "claude.png", "bg": Color(0.035, 0.055, 0.067), "cover": false, "fade_in": 0.8, "hold": 1.5, "fade_out": 0.8},
 ]
 
 enum Phase { LOGOS, TITLE, LEAVING }
